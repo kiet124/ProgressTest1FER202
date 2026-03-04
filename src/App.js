@@ -1,25 +1,45 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 
-function App() {
+import { AuthProvider } from "./contexts/AuthContext";
+import { AccountProvider } from "./contexts/AccountContext";
+
+import AppNavbar from "./components/AppNavbar";
+import LoginPage from "./pages/LoginPage";
+import AccountListPage from "./pages/AccountListPage";
+import AccountDetailPage from "./pages/AccountDetailPage";
+import ProtectedRoute from "./routes/ProtectedRoute";
+
+export default function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <BrowserRouter>
+      <AuthProvider>
+        <AccountProvider>
+          <AppNavbar />
+          <Routes>
+            <Route path="/" element={<Navigate to="/login" replace />} />
+            <Route path="/login" element={<LoginPage />} />
+
+            <Route
+              path="/accounts"
+              element={
+                <ProtectedRoute>
+                  <AccountListPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/accounts/:id"
+              element={
+                <ProtectedRoute>
+                  <AccountDetailPage />
+                </ProtectedRoute>
+              }
+            />
+            <Route path="*" element={<Navigate to="/login" replace />} />
+          </Routes>
+        </AccountProvider>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
-
-export default App;

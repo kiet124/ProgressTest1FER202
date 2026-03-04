@@ -1,0 +1,118 @@
+:root{
+  --brand: #2563eb;      /* xanh */
+  --brand2:#7c3aed;      /* tím */
+  --ok:#16a34a;          /* green */
+  --warn:#f59e0b;        /* amber */
+  --danger:#ef4444;      /* red */
+  --bg:#0b1220;          /* nền login */
+  --card:#0f172a;        /* card login */
+}
+
+body{
+  background: #f6f7fb;
+}
+
+.bg-gradient-brand{
+  background: linear-gradient(135deg, var(--brand), var(--brand2));
+}
+
+.card-soft{
+  border: 0;
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.08);
+}
+
+.btn-brand{
+  background: var(--brand);
+  border-color: var(--brand);
+}
+.btn-brand:hover{
+  filter: brightness(.95);
+}
+
+.badge-soft{
+  border-radius: 999px;
+  padding: .35rem .6rem;
+  font-weight: 600;
+}
+
+.badge-active{
+  background: rgba(22,163,74,.12);
+  color: var(--ok);
+  border: 1px solid rgba(22,163,74,.25);
+}
+.badge-locked{
+  background: rgba(239,68,68,.12);
+  color: var(--danger);
+  border: 1px solid rgba(239,68,68,.25);
+}
+.badge-admin{
+  background: rgba(37,99,235,.12);
+  color: var(--brand);
+  border: 1px solid rgba(37,99,235,.25);
+}
+.badge-user{
+  background: rgba(245,158,11,.12);
+  color: #b45309;
+  border: 1px solid rgba(245,158,11,.25);
+}
+
+.table thead th{
+  background: #f1f5ff;
+  border-bottom: 0;
+}
+.table tbody tr:hover{
+  background: #f8fbff;
+}
+
+.avatar{
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(37,99,235,.25);
+  box-shadow: 0 4px 12px rgba(0,0,0,.08);
+}
+
+.login-shell{
+  min-height: 100vh;
+  background: radial-gradient(1200px 700px at 10% 10%, rgba(124,58,237,.25), transparent 60%),
+              radial-gradient(1200px 700px at 90% 10%, rgba(37,99,235,.25), transparent 60%),
+              linear-gradient(180deg, var(--bg), #070b14);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 24px;
+}
+.login-card{
+  width: 520px;
+  max-width: 100%;
+  background: rgba(15,23,42,.9);
+  color: #e5e7eb;
+  border: 1px solid rgba(148,163,184,.15);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0,0,0,.35);
+}
+.login-card .form-label{
+  color:#cbd5e1;
+}
+.login-card .form-control{
+  background: rgba(2,6,23,.55);
+  border: 1px solid rgba(148,163,184,.25);
+  color:#e5e7eb;
+}
+.login-card .form-control:focus{
+  border-color: rgba(37,99,235,.7);
+  box-shadow: 0 0 0 .2rem rgba(37,99,235,.15);
+}
+.login-title{
+  font-weight: 800;
+  letter-spacing: .4px;
+}
+.subtle-link{
+  color:#93c5fd;
+  text-decoration:none;
+}
+.subtle-link:hover{
+  text-decoration:underline;
+}
